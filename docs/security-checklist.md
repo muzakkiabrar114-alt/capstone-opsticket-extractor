@@ -1,0 +1,1 @@
+- [x] Batas input 1000 karakter, tolak input kosong, validasi Pydantic, max 1x repair retry, data anonim penuh. 

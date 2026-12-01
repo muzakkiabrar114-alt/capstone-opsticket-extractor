@@ -1,0 +1,1 @@
+- Pengungkit biaya: volume, jumlah panggilan/permintaan, ukuran prompt; output token lebih mahal dari input token. 
