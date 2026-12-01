@@ -1,2 +1,7 @@
-id,input_text,expected_kategori,expected_prioritas 
-1,"Stok barang di Unit_Operasional_A menipis.",kendala_operasional,tinggi 
+id,input_text,expected_kategori,expected_prioritas
+1,"Stok barang di Unit_Operasional_A menipis dan menghambat pengiriman.",kendala_operasional,tinggi
+2,"Mohon rekap jumlah tiket selesai minggu ini untuk evaluasi rutin.",permintaan_data,rendah
+3,"Ada keluhan keterlambatan layanan pada Layanan_Gudang.",keluhan_layanan,tinggi
+4,"Antrean pemuatan di Layanan_Gudang tersendat sejak pagi.",kendala_operasional,tinggi
+5,"Permintaan ekspor data status proses harian untuk tim internal.",permintaan_data,sedang
+6,"Informasi jadwal pemeliharaan sistem pada akhir pekan.",lainnya,rendah
