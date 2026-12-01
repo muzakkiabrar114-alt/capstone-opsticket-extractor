@@ -1,1 +1,5 @@
-- [x] Batas input 1000 karakter, tolak input kosong, validasi Pydantic, max 1x repair retry, data anonim penuh. 
+- [x] Pembatas panjang input 1000 karakter.
+- [x] Penolakan input kosong (ValueError).
+- [x] Validasi skema ketat menggunakan Pydantic (TicketOutput).
+- [x] Batas maksimal 1 kali repair retry saat ValidationError.
+- [x] Data sintetis dan teranonimisasi penuh (Unit_Operasional_A, Layanan_Gudang).

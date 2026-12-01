@@ -1,1 +1,3 @@
-- Audit pada data sintetis; keputusan prioritas tinggi tetap pakai human-in-the-loop. 
+- Audit dilakukan pada data sintetis lintas kategori dan prioritas.
+- Risiko: ketergantungan pada kata kunci dan belum teruji pada variasi slang/typo skala besar.
+- Mitigasi etis: keputusan prioritas tinggi atau keluhan sensitif tetap melibatkan peninjauan manusia (human-in-the-loop).

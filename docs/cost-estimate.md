@@ -1,1 +1,4 @@
-- Pengungkit biaya: volume, jumlah panggilan/permintaan, ukuran prompt; output token lebih mahal dari input token. 
+- Pengungkit biaya: volume permintaan, jumlah panggilan per permintaan, dan ukuran prompt (tarif output token jauh lebih mahal daripada input token).
+- Asumsi terbuka: 10.000 tiket/bulan, tarif simulasi $0,15/1M input 
+- Alternatif A: pangkas contoh few-shot 
+- Alternatif B: tanpa repair retry tambahan -> hemat panggilan, gagal format awal masuk ke tinjauan manual.
