@@ -1,0 +1,16 @@
+1. Kebutuhan mana yang dijawab oleh teknik yang dipakai, dan apa konsekuensinya jika teknik tersebut dihapus?
+Few-shot prompting menjawab kebutuhan R2 (konsistensi format keluaran) dan R4 (keandalan jawaban) dengan menyamakan pilihan kategori, prioritas, dan format ringkasan melalui contoh terkurasi pada prompt v2. Jika dihapus, konsistensi klasifikasi dan kepatuhan format pada kasus yang ambigu atau batas aturan cenderung menurun.
+
+Templating + validasi skema Pydantic (TicketOutput) + maksimal 1x repair retry menjawab R2 dan R4 sambil menjaga R6 (latensi rendah). Skema memastikan hasil sesuai tipe dan nilai yang diizinkan, sedangkan 1x repair retry memperbaiki keluaran yang gagal format tanpa memicu percobaan ulang berlebih. Jika dihapus, keluaran dengan format menyimpang langsung gagal tanpa satu kali upaya perbaikan terarah.
+
+Caching dan alur ringkas menjawab R6 (latensi rendah) serta efisiensi panggilan dan biaya pada permintaan berulang. Jika dihapus, waktu tunggu dan jumlah panggilan model pada masukan yang sama akan meningkat. Sebaliknya, RAG dan CoT/chaining panjang sengaja tidak dipakai karena tidak dibutuhkan untuk tiket singkat dan berisiko menambah latensi serta biaya token keluaran.
+
+2. Apa bukti peningkatan hasilnya dan didukung angka metrik yang jelas?
+Pada pengujian OpsTicket-Extractor menggunakan set uji sintetis teranonimisasi (Unit_Operasional_A, Layanan_Gudang) sebanyak 6 kasus dan set uji regresi inti sebanyak 3 kasus, pembaruan prompt dari v1 ke v2 mencapai kesesuaian kategori dan prioritas 6/6, kepatuhan skema TicketOutput 100% setelah maksimal 1x repair retry, serta kelulusan uji regresi 3/3 (100%).
+
+Dari sisi alur dan efisiensi, jumlah panggilan model tercatat 1 panggilan pada alur normal, 2 panggilan saat terjadi 1x repair retry (seperti saat menguji format tidak valid INVALID_JSON_OUTPUT), dan 0 panggilan saat terjadi cache hit. Validasi masukan juga menolak input kosong dengan ValueError dan membatasi panjang teks maksimal 1000 karakter.
+
+3. Apa batasan dari evaluasi yang dilakukan, dan hal apa yang tidak dapat disimpulkan dari bukti tersebut?
+Evaluasi saat ini masih terbatas pada 6 kasus uji sintetis dan 3 kasus uji regresi inti menggunakan data teranonimisasi serta pengukuran di lingkungan lokal/simulasi.
+
+Karena cakupan dan lingkungannya masih terbatas, bukti ini belum dapat menyimpulkan performa sistem pada variasi bahasa bebas, bahasa daerah atau slang, maupun kesalahan ketik (typo) yang luas di lapangan. Bukti ini juga belum dapat menyimpulkan latensi jaringan, rate limit, atau fluktuasi respons aktual dari endpoint API produksi pada beban trafik tinggi.
